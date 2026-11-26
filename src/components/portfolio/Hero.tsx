@@ -1,3 +1,4 @@
+import { scrollToSection } from "@/lib/scroll";
 import { useRef } from "react";
 import { ArrowDown, Download, Mail, Sparkles } from "lucide-react";
 import portrait from "@/assets/ahmed-portrait.webp";
@@ -55,7 +56,7 @@ export const Hero = () => {
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                scrollToSection("contact");
               }}
               className="group inline-flex items-center gap-2 px-7 py-4 rounded-full bg-gradient-primary text-primary-foreground font-medium glow-primary hover:scale-105 transition-transform"
             >
@@ -110,7 +111,7 @@ export const Hero = () => {
         href="#about"
         onClick={(e) => {
           e.preventDefault();
-          document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+          scrollToSection("about");
         }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground/60 hover:text-primary animate-float"
       >

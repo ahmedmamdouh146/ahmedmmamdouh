@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+<script>
+  (function () {
+    var sections = ["about", "journey", "experience", "projects", "skills", "certificates", "gallery", "contact", "cv", "top"];
+    var segs = window.location.pathname.split("/").filter(function (s) { return s.length > 0; });
+    if (segs.length < 2) return; // site root or direct 404.html view: load the app as-is
+    var base = "/" + segs[0] + "/";
+    var rest = segs.slice(1).join("/");
+    if (sections.indexOf(rest) !== -1) {
+      window.location.replace(base + "#" + rest);
+    } else {
+      window.location.replace(base);
+    }
+  })();
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ahmed Mamdouh — PharmD · Frontend Developer · Leader</title>
+    <meta name="description" content="Ahmed Mamdouh: PharmD student, community pharmacy professional, frontend developer, and team leader bridging healthcare, technology, and leadership.">
+    <meta name="author" content="Ahmed Mamdouh" />
+
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/FDmWQjRo2PWaMC2XzsTan3eWPTU2/social-images/social-1780219161979-Screenshot_2026-05-31_121716.webp">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/FDmWQjRo2PWaMC2XzsTan3eWPTU2/social-images/social-1780219161979-Screenshot_2026-05-31_121716.webp">
+    <meta property="og:title" content="Ahmed Mamdouh — PharmD · Frontend Developer · Leader">
+  <meta name="twitter:title" content="Ahmed Mamdouh — PharmD · Frontend Developer · Leader">
+  <meta property="og:description" content="Ahmed Mamdouh: PharmD student, community pharmacy professional, frontend developer, and team leader bridging healthcare, technology, and leadership.">
+  <meta name="twitter:description" content="Ahmed Mamdouh: PharmD student, community pharmacy professional, frontend developer, and team leader bridging healthcare, technology, and leadership.">
+  <script type="module" crossorigin src="./assets/index-Cwfxeagu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-55PxT2ER.css">
+</head>
+
+  <body class="dark">
+
+    <div id="root"></div>
+  </body>
+</html>

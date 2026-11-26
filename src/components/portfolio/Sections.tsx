@@ -30,7 +30,7 @@ import depiGigs from "@/assets/depi-gigs.webp";
 
 /* ---------------- About ---------------- */
 export const About = () => (
-  <section id="about" className="cv-auto relative py-32">
+  <section id="about" className="relative py-32">
     <div className="container grid lg:grid-cols-12 gap-16 items-center">
       <div className="lg:col-span-5 reveal space-y-10">
         <div>
@@ -141,7 +141,7 @@ const timeline = [
 export const Timeline = () => {
   const [active, setActive] = useState(0);
   return (
-    <section id="journey" className="cv-auto relative py-32">
+    <section id="journey" className="relative py-32">
       <div className="container">
         <div className="text-center max-w-3xl mx-auto reveal">
           <SectionLabel>03 · The Journey</SectionLabel>
@@ -232,7 +232,7 @@ const experience = [
     points: ["5 approved freelance gigs delivered", "Client communication and scope management", "Responsive, modern web interfaces"], icon: Briefcase },
 ];
 export const Experience = () => (
-  <section id="experience" className="cv-auto relative py-32">
+  <section id="experience" className="relative py-32">
     <div className="container">
       <div className="max-w-3xl reveal">
         <SectionLabel>05 · Experience</SectionLabel>
@@ -300,7 +300,7 @@ const responsibilities = [
 export const Projects = () => {
   const [open, setOpen] = useState(false);
   return (
-    <section id="projects" className="cv-auto relative py-32">
+    <section id="projects" className="relative py-32">
       <div className="container">
         <div className="max-w-3xl reveal">
           <SectionLabel>07 · Featured Projects</SectionLabel>
@@ -396,7 +396,7 @@ const skillGroups = [
   { label: "Technology", items: ["HTML", "CSS", "Frontend Development", "Microsoft Office"] },
 ];
 export const Skills = () => (
-  <section id="skills" className="cv-auto relative py-32 bg-gradient-to-b from-secondary/30 to-background">
+  <section id="skills" className="relative py-32 bg-gradient-to-b from-secondary/30 to-background">
     <div className="container">
       <div className="max-w-3xl reveal">
         <SectionLabel>08 · Skills</SectionLabel>
@@ -436,7 +436,7 @@ export const Certifications = () => {
   const [idx, setIdx] = useState<number | null>(null);
   const items: LightboxItem[] = certificates.map((c) => ({ src: c.src, title: c.t, caption: `${c.o} · ${c.badge}` }));
   return (
-    <section id="certificates" className="cv-auto relative py-32">
+    <section id="certificates" className="relative py-32">
       <div className="container">
         <div className="max-w-3xl reveal">
           <SectionLabel>09 · Certificates</SectionLabel>
@@ -516,7 +516,7 @@ export const Gallery = () => {
   const items: LightboxItem[] = filtered.map((g) => ({ src: g.src, title: g.t, caption: g.cat }));
 
   return (
-    <section id="gallery" className="cv-auto relative py-32 bg-gradient-to-b from-background to-secondary/30">
+    <section id="gallery" className="relative py-32 bg-gradient-to-b from-background to-secondary/30">
       <div className="container">
         <div className="max-w-3xl reveal">
           <SectionLabel>10 · Gallery</SectionLabel>
@@ -687,13 +687,13 @@ export const FeaturedCertificates = () => {
 
 /* ---------------- Contact ---------------- */
 const socials = [
-  { i: Linkedin, l: "LinkedIn", h: "https://linkedin.com" },
+  { i: Linkedin, l: "LinkedIn", h: "https://www.linkedin.com/in/ahmed-mamdouh-867b67388" },
   { i: Github, l: "GitHub", h: "https://github.com/ahmedmamdouh146" },
   { i: Instagram, l: "Instagram", h: "https://instagram.com" },
   { i: Facebook, l: "Facebook", h: "https://facebook.com" },
 ];
 export const Contact = () => (
-  <section id="contact" className="cv-auto relative py-32 bg-gradient-to-b from-secondary/30 to-background">
+  <section id="contact" className="relative py-32 bg-gradient-to-b from-secondary/30 to-background">
     <div className="container">
       <div className="glass rounded-[2.5rem] p-10 lg:p-20 relative overflow-hidden reveal">
         <div className="absolute -top-32 -right-32 w-[400px] h-[400px] rounded-full bg-primary/20 blur-[140px]" />
@@ -707,7 +707,7 @@ export const Contact = () => (
               If you're hiring in healthcare, tech, or anything in between — I'd love to hear from you.
             </p>
             <div className="flex flex-wrap gap-4 mt-8" id="cv">
-              <a href="mailto:ahmedmamdouh146207@gmail.com" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-primary text-primary-foreground glow-primary hover:scale-105 transition-transform">
+              <a href="mailto:ahmedmamdouh1462007@gmail.com" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-primary text-primary-foreground glow-primary hover:scale-105 transition-transform">
                 <Mail className="w-4 h-4" /> Contact Me
               </a>
               <a href={`${import.meta.env.BASE_URL}Ahmed-Mamdouh-CV.pdf`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full glass glass-hover">
@@ -725,13 +725,25 @@ export const Contact = () => (
               ))}
             </div>
           </div>
-          <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+          <form
+            className="space-y-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const data = new FormData(e.currentTarget);
+              const name = String(data.get("name") || "");
+              const email = String(data.get("email") || "");
+              const subject = String(data.get("subject") || "Portfolio contact");
+              const message = String(data.get("message") || "");
+              const body = `${message}\n\n— ${name}${email ? ` (${email})` : ""}`;
+              window.location.href = `mailto:ahmedmamdouh1462007@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            }}
+          >
             <div className="grid sm:grid-cols-2 gap-4">
-              <input className="w-full bg-secondary border border-border rounded-2xl px-5 py-4 outline-none focus:border-primary transition-colors" placeholder="Your name" />
-              <input className="w-full bg-secondary border border-border rounded-2xl px-5 py-4 outline-none focus:border-primary transition-colors" placeholder="Email" type="email" />
+              <input className="w-full bg-secondary border border-border rounded-2xl px-5 py-4 outline-none focus:border-primary transition-colors" placeholder="Your name" name="name" required />
+              <input className="w-full bg-secondary border border-border rounded-2xl px-5 py-4 outline-none focus:border-primary transition-colors" placeholder="Email" type="email" name="email" required />
             </div>
-            <input className="w-full bg-secondary border border-border rounded-2xl px-5 py-4 outline-none focus:border-primary transition-colors" placeholder="Subject" />
-            <textarea rows={5} className="w-full bg-secondary border border-border rounded-2xl px-5 py-4 outline-none focus:border-primary transition-colors resize-none" placeholder="Tell me about the opportunity…" />
+            <input className="w-full bg-secondary border border-border rounded-2xl px-5 py-4 outline-none focus:border-primary transition-colors" placeholder="Subject" name="subject" />
+            <textarea rows={5} className="w-full bg-secondary border border-border rounded-2xl px-5 py-4 outline-none focus:border-primary transition-colors resize-none" placeholder="Tell me about the opportunity…" name="message" required />
             <button className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-gradient-primary text-primary-foreground font-medium glow-primary hover:scale-[1.02] transition-transform">
               <Send className="w-4 h-4" /> Send message
             </button>

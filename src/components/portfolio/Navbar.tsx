@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { scrollToSection } from "@/lib/scroll";
 import portrait from "@/assets/ahmed-portrait.webp";
 
 const links = [
@@ -13,19 +14,11 @@ const links = [
 ];
 
 const scrollToId = (id: string) => {
-  const targetId = id === "top" ? "top" : id;
-  const el = targetId === "top" ? document.getElementById("top") : document.getElementById(targetId);
-
-  if (!el) return;
-
-  const headerOffset = 104;
-  const elementPosition = el.getBoundingClientRect().top + window.scrollY;
-  const offsetPosition = elementPosition - headerOffset;
-
-  window.scrollTo({
-    top: offsetPosition,
-    behavior: "smooth",
-  });
+  if (id === "top") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  scrollToSection(id);
 };
 
 export const Navbar = () => {
